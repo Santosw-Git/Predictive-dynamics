@@ -16,6 +16,24 @@ wheels = [
 ]
 
 [[package]]
+name = "accelerate"
+version = "0.26.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "huggingface-hub" },
+    { name = "numpy" },
+    { name = "packaging" },
+    { name = "psutil" },
+    { name = "pyyaml" },
+    { name = "safetensors" },
+    { name = "torch" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/19/c9/9efe35c86e1774dc13350cda2de0726a6f0256b507a1fad9c85a1fbe721b/accelerate-0.26.1.tar.gz", hash = "sha256:bf63716b6bd9460d87da970cf4d833abb824ca0aa633be36b741e63a1b504f89", size = 266705, upload-time = "2024-01-11T15:25:28.318Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a6/b9/44623bdb05595481107153182e7f4b9f2ef9d3b674938ad13842054dcbd8/accelerate-0.26.1-py3-none-any.whl", hash = "sha256:04df826b84ac7bad8a0a8ab90e6aeacdecb1ea5a2d744d7e94f6735c29183227", size = 270886, upload-time = "2024-01-11T15:25:26.605Z" },
+]
+
+[[package]]
 name = "aiofiles"
 version = "25.1.0"
 source = { registry = "https://pypi.org/simple" }
@@ -559,16 +577,22 @@ name = "dynamics"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "accelerate" },
     { name = "hydra-core" },
     { name = "stable-envs", extra = ["ogbench-manipulation"] },
     { name = "stable-worldmodel", extra = ["env", "train"] },
+    { name = "torch" },
+    { name = "torchvision" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "accelerate", specifier = "==0.26.1" },
     { name = "hydra-core", specifier = ">=1.3.8" },
     { name = "stable-envs", extras = ["ogbench-manipulation"], specifier = ">=0.1.0" },
     { name = "stable-worldmodel", extras = ["env", "train"], specifier = ">=0.1.1" },
+    { name = "torch", specifier = ">=2.14.1" },
+    { name = "torchvision", specifier = ">=0.29.2" },
 ]
 
 [[package]]

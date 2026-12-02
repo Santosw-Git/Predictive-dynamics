@@ -1,0 +1,59 @@
+Error executing job with overrides: ['model_name=pusht']
+Traceback (most recent call last):
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\omegaconf\resolvers\oc\__init__.py", line 33, in env
+    return os.environ[key]
+  File "C:\Users\doece4\AppData\Roaming\uv\python\cpython-3.10-windows-x86_64-none\lib\os.py", line 680, in __getitem__
+    raise KeyError(key) from None
+KeyError: 'DATASET_DIR'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\omegaconf\base.py", line 764, in resolve_parse_tree
+    return visitor.visit(parse_tree)
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\antlr4\tree\Tree.py", line 34, in visit
+    return tree.accept(self)
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\omegaconf\grammar\gen\OmegaConfGrammarParser.py", line 206, in accept
+    return visitor.visitConfigValue(self)
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\omegaconf\grammar_visitor.py", line 101, in visitConfigValue
+    return self.visit(ctx.getChild(0))
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\antlr4\tree\Tree.py", line 34, in visit
+    return tree.accept(self)
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\omegaconf\grammar\gen\OmegaConfGrammarParser.py", line 342, in accept
+    return visitor.visitText(self)
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\omegaconf\grammar_visitor.py", line 301, in visitText
+    return self._unescape(list(ctx.getChildren()))
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\omegaconf\grammar_visitor.py", line 389, in _unescape
+    text = str(self.visitInterpolation(node))
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\omegaconf\grammar_visitor.py", line 125, in visitInterpolation
+    return self.visit(ctx.getChild(0))
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\antlr4\tree\Tree.py", line 34, in visit
+    return tree.accept(self)
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\omegaconf\grammar\gen\OmegaConfGrammarParser.py", line 1041, in accept
+    return visitor.visitInterpolationResolver(self)
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\omegaconf\grammar_visitor.py", line 179, in visitInterpolationResolver
+    return self.resolver_interpolation_callback(
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\omegaconf\base.py", line 750, in resolver_interpolation_callback
+    return self._evaluate_custom_resolver(
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\omegaconf\base.py", line 694, in _evaluate_custom_resolver
+    return resolver(
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\omegaconf\omegaconf.py", line 445, in resolver_wrapper
+    ret = resolver(*args, **kwargs)
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\omegaconf\resolvers\oc\__init__.py", line 38, in env
+    raise KeyError(f"Environment variable '{key}' not found")
+KeyError: "Environment variable 'DATASET_DIR' not found"
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\santosh__\dynamics\dino_wm\plan.py", line 503, in main
+    planning_main(cfg_dict)
+  File "C:\santosh__\dynamics\dino_wm\plan.py", line 447, in planning_main
+    _, dset = hydra.utils.call(
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\hydra\_internal\instantiate\_instantiate2.py", line 251, in instantiate
+    return _instantiate_impl(config, args, kwargs)
+  File "C:\santosh__\dynamics\.venv\lib\site-packages\hydra\_internal\instantiate\_instantiate2.py", line 293, in _instantiate_impl
+    OmegaConf.resolve(config)
+omegaconf.errors.InterpolationResolutionError: KeyError raised while resolving interpolation: "Environment variable 'DATASET_DIR' not found"
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
