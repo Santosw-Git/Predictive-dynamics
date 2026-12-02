@@ -11,3 +11,9 @@ wheels/
 
 #hydra
 /outputs
+
+# Local datasets
+.stable_worldmodel/
+
+# Planning outputs
+plan_outputs/
