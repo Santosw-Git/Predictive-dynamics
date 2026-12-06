@@ -1,25 +1,25 @@
 
 import stable_worldmodel as swm
 
-# world = swm.World(
-#     "swm/OGBScene-v0",
-#     num_envs=1,
-#     image_shape=(224, 224),
-# )
+world = swm.World(
+    "swm/OGBScene-v0",
+    num_envs=1,
+    image_shape=(224, 224),
+)
 
-# policy = swm.policy.RandomPolicy(seed=42)
-# world.set_policy(policy)
+policy = swm.policy.RandomPolicy(seed=42)
+world.set_policy(policy)
 
-# world.collect(
-#     "data/ogbscene_videos",
-#     episodes=10,
-#     seed=42,
-#     format="video",
-# )
+world.collect(
+    "data/ogbscene_videos",
+    episodes=10,
+    seed=42,
+    format="video",
+)
 
-# world.close()
+world.close()
 
-# print("Scene video collection completed!")
+print("Scene video collection completed!")
 
 
 
