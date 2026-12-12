@@ -1,3 +1,4 @@
+
 # Python-generated files
 __pycache__/
 *.py[oc]
@@ -9,6 +10,9 @@ wheels/
 # Virtual environments
 .venv/
 
+# Python version configuration
+.python-version
+
 # Hydra
 /outputs/
 
@@ -18,5 +22,9 @@ wheels/
 # Planning outputs
 plan_outputs/
 
-# Weights & Biases logs
+# Weights & Biases logs and configuration
 wandb/
+wandb_resume.json
+
+# Dataset conversion script
+h5tolance.py
