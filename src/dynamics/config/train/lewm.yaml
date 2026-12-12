@@ -15,11 +15,13 @@ embed_dim: 192
 history_size: 3
 
 wandb:
-  enabled: false
-  config: {}
+  enabled: true
+  config:
+    project: leworldmodel
+    entity: santoshkhadka2326-pulchowk-campus
 
 trainer:
-  max_epochs: 100
+  max_epochs: 10
   devices: 1
   accelerator: gpu
   precision: bf16
