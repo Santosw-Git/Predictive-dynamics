@@ -7,13 +7,16 @@ wheels/
 *.egg-info
 
 # Virtual environments
-.venv
+.venv/
 
-#hydra
-/outputs
+# Hydra
+/outputs/
 
 # Local datasets
 .stable_worldmodel/
 
 # Planning outputs
 plan_outputs/
+
+# Weights & Biases logs
+wandb/
